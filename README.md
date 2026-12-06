@@ -24,7 +24,7 @@ Every plugin except Legion needs the matching app installed on the same computer
 | `genright` | Generate images, video and voice; check jobs, models and spend | GenRight |
 | `scraperight-engine` | Transcribe video and audio; extract text from links, PDFs and images | ScrapeRight |
 | `postright-engine` | Check the content calendar, review posts, run the text gate, inspect publish jobs | PostRight |
-| `pulse` | Message AI chats on other computers (skill plus hooks) | Pulse |
+| `pulse` | Message AI chats on paired computers; read approved files and chats; Membrane repository context (skills plus hooks) | Pulse |
 | `legion` | Capability routing and authority roles for Claude Code | the `legion` binary |
 
 Each skill drives the installed app's own command line (the engine inside the app). The skill asks you before anything that spends money, publishes, or deletes.
