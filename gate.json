@@ -1,14 +1,15 @@
 {
   "checks": [
     {
-      "id": "manifests-json",
-      "cmd": "node -e \"for (const f of ['SOURCES.json','marketplace/plugins.json','.claude-plugin/marketplace.json','.agents/plugins/marketplace.json']) JSON.parse(require('fs').readFileSync(f,'utf8'))\"",
+      "id": "all-manifests-json",
+      "cmd": "node -e \"const fs=require('fs'),p=require('path');const check=(f)=>{const j=JSON.parse(fs.readFileSync(f,'utf8'));if(typeof j!=='object'||!j)throw new Error('bad '+f);};for(const f of ['SOURCES.json','marketplace/plugins.json','.claude-plugin/marketplace.json','.agents/plugins/marketplace.json'])check(f);const walk=(d)=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const fp=p.join(d,e.name);if(e.isDirectory())walk(fp);else if(e.name.endsWith('.json'))check(fp);}};walk('plugins');\"",
       "dir": ".",
       "reads": [
         "SOURCES.json",
-        "marketplace/plugins.json",
-        ".claude-plugin/marketplace.json",
-        ".agents/plugins/marketplace.json"
+        "marketplace",
+        ".claude-plugin",
+        ".agents",
+        "plugins"
       ]
     }
   ],
