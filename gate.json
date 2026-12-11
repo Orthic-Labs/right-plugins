@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "id": "manifests-json",
+      "cmd": "node -e \"for (const f of ['SOURCES.json','marketplace/plugins.json','.claude-plugin/marketplace.json','.agents/plugins/marketplace.json']) JSON.parse(require('fs').readFileSync(f,'utf8'))\"",
+      "dir": ".",
+      "reads": [
+        "SOURCES.json",
+        "marketplace/plugins.json",
+        ".claude-plugin/marketplace.json",
+        ".agents/plugins/marketplace.json"
+      ]
+    }
+  ],
+  "workspaces": []
+}
