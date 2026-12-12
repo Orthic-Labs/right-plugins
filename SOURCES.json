@@ -45,11 +45,11 @@
     {
       "app": "pulse",
       "pluginName": "pulse",
-      "pluginVersion": "0.2.2",
+      "pluginVersion": "0.2.3",
       "sourceRepository": "pulse",
       "sourcePath": "plugins/claude/pulse",
-      "commit": "119615c315c558c44aca27744fe3cc12fd362db3",
-      "copiedAt": "2026-11-09"
+      "commit": "d3d4ea507e4b0bda151d0c9f33e01d93df7ab711",
+      "copiedAt": "2026-12-12"
     },
     {
       "app": "pulse",

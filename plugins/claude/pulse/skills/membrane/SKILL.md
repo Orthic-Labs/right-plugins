@@ -13,9 +13,11 @@ Session-start and prompt hooks already add the repository context at the start o
 
 - `pulse context pull [--cwd PATH] [--prompt TEXT] [--budget N]`: task context for the repository, within the budget. Read the receipt for what was omitted before relying on it.
 - `pulse memory push <text>` or `pulse memory push --stdin`: store a note as durable memory. The body is stored exactly as given. This is a permanent write, so store only what the user asked to keep. Use `--stdin` for text that starts with `-` or contains quotes.
-- `pulse blueprint <query…>`: look up the repository map (modules, flows, impact) for a query.
+- `pulse blueprint <query…>`: look up the repository map (modules, flows, impact) for a query. Words that name a Blueprint command run that command instead of a text search: `search` (`--ast <json>` adds a structural match), `resolve`, `recall`, `expand`, `impact`, `path`, `architecture`, `neighborhood <anchor…>`, `traverse neighbors|impact|path|architecture|mermaid`, `candidates <task>`, `status`, `changes`, `export` (the HTML map), `documentTruth`, `docs`, `rules [baseline <name>]`, `languages`, `doctor`, `repair`, `federate`, `freshness observe|barrier|reconcile|overlay`, `phase2 plan|verify|seal`, `db open|migrate|status`, `grant issue|check`, `hygiene status|refresh`, `graph manifest|schema|mermaid|audit`, `findings get|explain|sarif|evidence-pack|baseline list`, `snapshot list|get`. To search for text that starts with one of these words, write `pulse blueprint search <text>`.
+- `pulse blueprint federate [search|recall|impact|architecture] <query…> [--repo <id>=<root>]…`: one query across the enrolled repositories (or the `--repo` list, at most 16). With more than 16 enrolled roots it queries the first 16 and lists the others under `omittedRoots`.
+- `pulse blueprint generate-docs [--no-readme-link]`: a dry run. It reports which generated docs `--write` would write and changes nothing. `--write` applies it.
 
-Queries only read. Membrane asks its resident service first and falls back to reading its stores. Semantic matching needs the resident service; without it, results come from lexical and graph matching only.
+Writes: `pulse memory push`, `pulse blueprint build`, `refresh`, `generate-docs --write`, `freshness barrier`, `phase2 seal` and `phase2 plan` (unless `--no-write`), `db open`, `grant issue`, `hygiene refresh`, `rules baseline`, `snapshot create <name>` and `findings baseline capture <name>`. Other commands only read; run a write only when the user asked for it. Membrane asks its resident service first and falls back to reading its stores. Semantic matching needs the resident service; without it, results come from lexical and graph matching only.
 
 ## Receipts and exit codes
 

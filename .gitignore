@@ -1,0 +1,4 @@
+# The Windows plugin launcher: the signed run-pulse.exe from the Pulse install (Helpers\run-pulse.exe),
+# copied in by the Pulse installer, `pulse chat install` and the notch. Never committed: it is a release
+# artifact signed per install, and the shell script `hooks/run-pulse` serves macOS and Linux.
+plugins/*/pulse/hooks/run-pulse.exe
