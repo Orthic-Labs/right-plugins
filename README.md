@@ -27,13 +27,12 @@ Every plugin except Legion needs the matching app installed on the same computer
 | `pulse` | Message AI chats on paired computers; read approved files and chats; Membrane repository context (skills plus hooks) | Pulse |
 | `legion` | Capability routing and authority roles for Claude Code | the `legion` binary |
 
-Each skill drives the installed app's own command line (the engine inside the app). The skill asks you before anything that spends money, publishes, or deletes.
+Each skill drives the installed app's own command line (the engine inside the app). Where a skill publishes or spends, it asks you for that item first (PostRight, for example).
 
 ## Read this first
 
-- The Legion entry is listed by its remote repository URL (`Orthic-Labs/legion`), not copied here. That remote form has not been tried against a real `/plugin marketplace add` yet. If it fails, install Legion from its own repository.
-- The other plugins are copied into this repository, and the manifest points at them by relative path, the form Pulse and Legion use for themselves.
-- Plugins track `main` and are not pinned to a release.
+- The Legion entry is listed by its remote repository URL (`Orthic-Labs/legion`, branch `main`), not copied here. Legion installs only from a published release, so install Legion with its own installer (see its README) rather than through this marketplace. The remote form has not been tried against a real `/plugin marketplace add`.
+- The other plugins are copies taken at the commits in `SOURCES.json`, and the manifest points at them by relative path. They change only when this repository is updated.
 
 ## Report a problem
 
@@ -41,4 +40,4 @@ Open an issue on this repository and name the plugin, your agent (Claude Code or
 
 ## Maintainers
 
-`SOURCES.json` records which commit of each app's repository every plugin was copied from. `marketplace/plugins.json` is the source list; `.agents/plugins/marketplace.json` is generated from it with `right-ax marketplace build`. `.claude-plugin/marketplace.json` is generated the same way (`right-ax` 0.3.2 or later; vendored plugins use `hosts.<host>.local`). Check it with `right-ax marketplace validate --workspace .`, which includes drift checking. See `docs/INSTALLER-BUNDLING.md` for shipping a plugin inside an app installer.
+`SOURCES.json` records which commit of each app's repository every plugin was copied from. `marketplace/plugins.json` is the source list; `.agents/plugins/marketplace.json` is generated from it with `right-ax marketplace build`. `.claude-plugin/marketplace.json` is generated the same way (`right-ax` 0.3.2 or later, from RightKit's `ax/` program; vendored plugins use `hosts.<host>.local`). Check it with `right-ax marketplace validate --workspace .`, which includes drift checking. See `docs/INSTALLER-BUNDLING.md` for shipping a plugin inside an app installer.
